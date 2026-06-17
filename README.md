@@ -1,74 +1,200 @@
-#🔒 Network Intrusion Detection System Using Machine Learning
-BS Computer Science Mini Project | UET Peshawar
-https://python.org
-https://scikit-learn.org
-LICENSE
-📋 Project Overview
-A production-ready Network Intrusion Detection System (NIDS) that classifies network traffic as Normal or Attack using Machine Learning on the CIC-IDS2017 dataset.
-Table
-Metric	Value
-Dataset	CIC-IDS2017 (2.5M+ records, 78 features)
-Best Model	Random Forest
-Accuracy	99.25%
-F1-Score	0.876
-Task	Binary Classification
-🗂️ Repository Structure
-plain
-📁 NIDS-ML/
-├── 📁 data/                    # CIC-IDS2017 CSV files
-├── 📁 notebooks/               # Jupyter Notebooks
+# 🔒 Network Intrusion Detection System Using Machine Learning
+
+A complete Machine Learning-based Network Intrusion Detection System (NIDS) developed using the CIC-IDS2017 dataset to identify malicious network traffic and classify connections as **Normal** or **Attack**.
+
+---
+
+## 📌 Project Information
+
+**Project Title:** Network Intrusion Detection System Using Machine Learning
+**Program:** BS Computer Science
+**University:** University of Engineering & Technology (UET), Peshawar
+**Author:** Hamza Khan
+
+---
+
+## 🎯 Project Objective
+
+Cyberattacks continue to increase in both frequency and sophistication. Traditional rule-based security systems often struggle to detect new threats effectively.
+
+This project leverages Machine Learning techniques to analyze network traffic patterns and automatically detect suspicious activities with high accuracy.
+
+---
+
+## 📊 Dataset
+
+**Dataset:** CIC-IDS2017
+
+### Dataset Highlights
+
+* Over 2.5 Million Network Records
+* 78 Network Traffic Features
+* Realistic Attack Scenarios
+* Modern Network Traffic Characteristics
+
+### Attack Categories Included
+
+* Brute Force Attacks
+* DoS / DDoS Attacks
+* Port Scanning
+* Web-Based Attacks
+* Botnet Activity
+* Infiltration Attacks
+
+---
+
+## 🏆 Model Performance
+
+| Model               | Accuracy | Precision | Recall | F1-Score |
+| ------------------- | -------- | --------- | ------ | -------- |
+| Logistic Regression | 96.10%   | 36.11%    | 19.12% | 0.2500   |
+| Random Forest ⭐     | 99.25%   | 100.00%   | 77.94% | 0.8760   |
+| SVM                 | 96.60%   | 50.00%    | 1.47%  | 0.0286   |
+
+### Best Performing Model
+
+**Random Forest Classifier**
+
+* Accuracy: **99.25%**
+* Precision: **100%**
+* Recall: **77.94%**
+* F1-Score: **0.8760**
+
+---
+
+## 🚀 Project Workflow
+
+### Phase 1: Exploratory Data Analysis (EDA)
+
+* Data Inspection
+* Missing Value Analysis
+* Histograms
+* Boxplots
+* Correlation Heatmaps
+* Count Plots
+* Scatter Plots
+* Data Quality Assessment
+
+### Phase 2: Feature Engineering
+
+* Label Encoding
+* One-Hot Encoding
+* Standard Scaling
+* Min-Max Scaling
+* Robust Scaling
+* Feature Creation
+* Feature Selection
+
+### Phase 3: Machine Learning Modeling
+
+* Logistic Regression
+* Support Vector Machine (SVM)
+* Random Forest Classifier
+* Hyperparameter Tuning
+* Cross Validation
+* Model Evaluation
+
+---
+
+## 🧠 Key Features
+
+✅ Memory-Optimized Processing for Large Datasets
+
+✅ Feature Selection using:
+
+* Filter Methods
+* Wrapper Methods
+* Embedded Methods
+
+✅ Hyperparameter Optimization using GridSearchCV
+
+✅ Principal Component Analysis (PCA)
+
+✅ Interactive GUI Dashboard using Tkinter
+
+✅ Comprehensive Data Visualizations
+
+✅ Professional Presentation Slides
+
+---
+
+## 📁 Project Structure
+
+```text
+NIDS_Complete_Project/
+│
+├── data/
+├── notebooks/
 │   └── NIDS_Complete_Project.ipynb
-├── 📁 src/                     # Source code
-├── 📁 models/                  # Saved trained models
-├── 📁 visualizations/          # EDA charts & plots
-├── 📁 reports/                 # Generated reports
-├── 📁 gui/                     # Interactive GUI
+│
+├── gui/
 │   └── NIDS_GUI.py
-├── 📄 README.md                # This file
-├── 📄 requirements.txt         # Dependencies
-└── 📄 .gitignore               # Git ignore rules
-⚡ Quick Start
-bash
-# Clone
-git clone https://github.com/YOUR_USERNAME/NIDS-ML.git
-cd NIDS-ML
+│
+├── reports/
+├── visualizations/
+├── models/
+│
+├── requirements.txt
+├── README.md
+└── .gitignore
+```
 
-# Setup
+## ⚙️ Installation
+
+### Clone Repository
+
+```bash
+git clone https://github.com/HamzaCyberZ/NIDS_Complete_Project.git
+cd NIDS_Complete_Project
+```
+
+### Create Virtual Environment
+
+```bash
 python -m venv venv
-venv\Scripts\activate
-pip install -r requirements.txt
+```
 
-# Run
-jupyter notebook notebooks/NIDS_Complete_Project.ipynb
-📊 Project Phases
-Table
-Phase	Description	Status
-Phase 1	Problem Definition & EDA	✅ Complete
-Phase 2	Feature Engineering & Baseline	✅ Complete
-Phase 3	Advanced Modeling & Optimization	✅ Complete
-Phase 1: EDA
-Histograms, Boxplots, Correlation Heatmaps
-Scatter Plots, Count Plots, Pair Plots
-Data Quality Assessment
-Phase 2: Feature Engineering
-Standard Scaling, Min-Max Scaling, Robust Scaling
-Label Encoding, One-Hot Encoding
-Feature Creation
-Phase 3: Modeling
-Table
-Model	Accuracy	Precision	Recall	F1-Score
-Logistic Regression	96.10%	36.11%	19.12%	0.2500
-Random Forest ⭐	99.25%	100%	77.94%	0.8760
-SVM	96.60%	50.00%	1.47%	0.0286
-🧠 Key Features
-Memory-Optimized: Handles 2.5M+ rows with float32
-3 Feature Selection Methods: Filter, Wrapper, Embedded
-Hyperparameter Tuning: GridSearchCV with cross-validation
-PCA: 50% fewer features, minimal performance loss
-Interactive GUI: Tkinter dashboard
-Presentation: HTML slides with speaker notes
-📦 Requirements
-plain
+### Activate Environment
+
+**Windows**
+
+```bash
+venv\Scripts\activate
+```
+
+### Install Dependencies
+
+```bash
+pip install -r requirements.txt
+```
+
+---
+
+## ▶️ Run Project
+
+### Open Jupyter Notebook
+
+```bash
+jupyter notebook
+```
+
+Open:
+
+```text
+NIDS_Complete_Project.ipynb
+```
+
+### Launch GUI
+
+```bash
+python NIDS_GUI.py
+```
+
+---
+
+## 📦 Requirements
+
+```text
 pandas>=1.5.0
 numpy>=1.21.0
 matplotlib>=3.5.0
@@ -76,20 +202,40 @@ seaborn>=0.12.0
 scikit-learn>=1.3.0
 jupyter>=1.0.0
 Pillow>=9.0.0
-🎯 Business Value
-✅ 99.25% Accuracy in traffic classification
-✅ Zero False Positives
-✅ 77.94% Recall for attack detection
-✅ Reduces manual monitoring by ~80%
-🚀 Future Work
-[ ] Deep Learning (LSTM/GRU)
-[ ] Real-time streaming (Kafka + Spark)
-[ ] XGBoost/LightGBM
-[ ] SHAP explainability
-[ ] Multi-class classification
-👤 Author
-Hamzakhan
+```
+
+---
+
+## 💼 Business Impact
+
+* 99.25% Detection Accuracy
+* High Attack Detection Capability
+* Reduced Manual Monitoring Effort
+* Scalable for Large Network Environments
+* Suitable for Security Research and Academic Use
+
+---
+
+## 🔮 Future Enhancements
+
+* Deep Learning (LSTM / GRU)
+* Real-Time Traffic Monitoring
+* Kafka & Apache Spark Integration
+* XGBoost and LightGBM Models
+* SHAP Explainability
+* Multi-Class Intrusion Detection
+
+---
+
+## 👨‍💻 Author
+
+**Hamza Khan**
 BS Computer Science
-University of Engineering & Technology, Peshawar
-📄 License
-MIT License
+University of Engineering & Technology (UET), Peshawar
+
+---
+
+## 📄 License
+
+This project is licensed under the MIT License.
+
