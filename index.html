@@ -3,149 +3,200 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="Machine learning network intrusion detection project using the CIC-IDS2017 dataset.">
-    <title>Network Intrusion Detection System</title>
+    <meta name="description" content="Working web dashboard for a machine learning network intrusion detection system.">
+    <title>NIDS Control Center</title>
     <link rel="stylesheet" href="site.css">
   </head>
   <body>
-    <header class="hero">
-      <nav class="topbar" aria-label="Primary">
-        <a href="#results">Results</a>
-        <a href="#workflow">Workflow</a>
-        <a href="#visuals">Visuals</a>
-      </nav>
-      <div class="hero-grid">
-        <section class="hero-copy" aria-labelledby="page-title">
-          <p class="eyebrow">CIC-IDS2017 Machine Learning Study</p>
-          <h1 id="page-title">Network Intrusion Detection System</h1>
-          <p class="lede">
-            A supervised machine learning project for detecting malicious network traffic,
-            comparing Logistic Regression, SVM, and Random Forest classifiers on realistic attack scenarios.
-          </p>
-          <div class="hero-actions">
-            <a class="button primary" href="#results">View model results</a>
-            <a class="button secondary" href="README.md">Read project notes</a>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <div class="brand">
+          <span class="shield" aria-hidden="true">N</span>
+          <div>
+            <strong>NIDS Control Center</strong>
+            <small>UET Peshawar · CIC-IDS2017</small>
+          </div>
+        </div>
+
+        <nav class="nav" aria-label="Dashboard sections">
+          <button class="nav-item active" type="button" data-view="overview">Overview</button>
+          <button class="nav-item" type="button" data-view="eda">View EDA</button>
+          <button class="nav-item" type="button" data-view="models">ML Models</button>
+          <button class="nav-item" type="button" data-view="results">Metrics & Results</button>
+          <button class="nav-item" type="button" data-view="reports">System Reports</button>
+          <button class="nav-item" type="button" data-view="predict">Live Predict Demo</button>
+        </nav>
+
+        <div class="system-status">
+          <span>System Status</span>
+          <strong>Fully Operational</strong>
+        </div>
+      </aside>
+
+      <main class="workspace">
+        <header class="workspace-header">
+          <div>
+            <p class="eyebrow">Network Traffic Risk Analysis</p>
+            <h1 id="view-title">System Overview</h1>
+          </div>
+          <a class="source-link" href="NIDS_GUI.py">Original Python GUI</a>
+        </header>
+
+        <section class="view active" id="overview" aria-labelledby="view-title">
+          <div class="metric-grid">
+            <article class="metric-card">
+              <span>Dataset</span>
+              <strong>CIC-IDS2017</strong>
+              <small>2.5M+ flow logs</small>
+            </article>
+            <article class="metric-card">
+              <span>Dimensions</span>
+              <strong>25 Features</strong>
+              <small>Reduced from 78</small>
+            </article>
+            <article class="metric-card">
+              <span>Classifiers</span>
+              <strong>3 Models</strong>
+              <small>LR, RF, SVM</small>
+            </article>
+            <article class="metric-card danger">
+              <span>Top Performance</span>
+              <strong>99.25%</strong>
+              <small>Random Forest accuracy</small>
+            </article>
+          </div>
+
+          <div class="panel wide">
+            <div class="panel-heading">
+              <h2>Project Pipeline Status</h2>
+              <span class="badge good">Completed</span>
+            </div>
+            <div class="timeline">
+              <article>
+                <span>01</span>
+                <div>
+                  <h3>Exploratory Data Analysis</h3>
+                  <p>Generated correlation heatmaps, feature distribution plots, class-balance views, and outlier checks.</p>
+                </div>
+              </article>
+              <article>
+                <span>02</span>
+                <div>
+                  <h3>Feature Engineering</h3>
+                  <p>Applied robust scaling, encoded categorical fields, and selected high-signal network features.</p>
+                </div>
+              </article>
+              <article>
+                <span>03</span>
+                <div>
+                  <h3>Model Evaluation</h3>
+                  <p>Compared Logistic Regression, SVM, and Random Forest using precision, recall, F1, ROC, and confusion matrices.</p>
+                </div>
+              </article>
+            </div>
           </div>
         </section>
-        <aside class="signal-panel" aria-label="Project highlights">
-          <div>
-            <span class="metric">99.25%</span>
-            <span class="label">Random Forest accuracy</span>
+
+        <section class="view" id="eda">
+          <div class="section-head">
+            <h2>Exploratory Data Analysis Plots</h2>
+            <p>Open each generated artifact from the original project.</p>
           </div>
-          <div>
-            <span class="metric">78</span>
-            <span class="label">traffic features analyzed</span>
+          <div class="visual-grid">
+            <figure><img src="Visualizations/eda_histograms.png" alt="EDA histograms"><figcaption>EDA Histograms</figcaption></figure>
+            <figure><img src="Visualizations/eda_boxplots.png" alt="EDA boxplots"><figcaption>EDA Boxplots</figcaption></figure>
+            <figure><img src="Visualizations/eda_correlation_heatmap.png" alt="Feature correlation heatmap"><figcaption>Correlation Matrix</figcaption></figure>
+            <figure><img src="Visualizations/eda_scatter_plots.png" alt="EDA scatter plots"><figcaption>Scatter Features</figcaption></figure>
+            <figure><img src="Visualizations/eda_count_plots.png" alt="Traffic count distribution"><figcaption>Traffic Count Distribution</figcaption></figure>
+            <figure><img src="Visualizations/roc_curves.png" alt="ROC performance curves"><figcaption>ROC Curves</figcaption></figure>
+            <figure><img src="Visualizations/confusion_matrices.png" alt="Confusion matrices"><figcaption>Confusion Matrices</figcaption></figure>
+            <figure><img src="baseline_model_results.png" alt="Baseline model metrics"><figcaption>Baseline Model Metrics</figcaption></figure>
           </div>
-          <div>
-            <span class="metric">2.5M+</span>
-            <span class="label">network records in dataset</span>
+        </section>
+
+        <section class="view" id="models">
+          <div class="section-head">
+            <h2>Trained Machine Learning Models</h2>
+            <p>Model cards match the original dashboard results.</p>
           </div>
-        </aside>
-      </div>
-    </header>
+          <div class="model-list">
+            <article class="panel model-card">
+              <div class="model-title"><h3>Random Forest Classifier</h3><span class="badge good">Best Performer</span></div>
+              <p>Ensemble classifier using parallel decision trees to identify complex non-linear network behavior.</p>
+              <div class="chips"><span>Accuracy 99.25%</span><span>Precision 1.000</span><span>Recall 0.779</span><span>F1 0.876</span></div>
+            </article>
+            <article class="panel model-card">
+              <div class="model-title"><h3>Logistic Regression</h3><span class="badge neutral">Baseline</span></div>
+              <p>Linear classifier used as a baseline reference for traffic classification.</p>
+              <div class="chips"><span>Accuracy 96.10%</span><span>Precision 0.361</span><span>Recall 0.191</span><span>F1 0.250</span></div>
+            </article>
+            <article class="panel model-card">
+              <div class="model-title"><h3>Support Vector Machine</h3><span class="badge warn">Robust Boundary</span></div>
+              <p>RBF-kernel classifier evaluated after feature scaling and dimensional controls.</p>
+              <div class="chips"><span>Accuracy 96.60%</span><span>Precision 0.500</span><span>Recall 0.014</span><span>F1 0.028</span></div>
+            </article>
+          </div>
+        </section>
 
-    <main>
-      <section class="section intro" aria-labelledby="objective-title">
-        <div>
-          <p class="section-kicker">Objective</p>
-          <h2 id="objective-title">Detect attacks from traffic behavior, not static rules.</h2>
-        </div>
-        <p>
-          The project analyzes flow-level network features to classify connections as normal or attack traffic.
-          It covers data cleaning, feature engineering, model training, tuning, and evaluation for security research
-          and academic demonstration.
-        </p>
-      </section>
+        <section class="view" id="results">
+          <div class="section-head">
+            <h2>Evaluation Analytics Matrix</h2>
+            <p>Random Forest remained the strongest production candidate.</p>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Target Model</th><th>Accuracy</th><th>Precision</th><th>Recall</th><th>F1-score</th><th>AUC ROC</th><th>Context</th></tr></thead>
+              <tbody>
+                <tr class="winner"><th>Random Forest</th><td>0.9925</td><td>1.0000</td><td>0.7794</td><td>0.8760</td><td>0.9600</td><td>Optimal Variant</td></tr>
+                <tr><th>Dimensional RF (PCA)</th><td>0.9900</td><td>0.9800</td><td>0.7500</td><td>0.8500</td><td>0.9500</td><td>Compressed Matrix</td></tr>
+                <tr><th>Support Vector Machine</th><td>0.9660</td><td>0.5000</td><td>0.0147</td><td>0.0286</td><td>0.9400</td><td>Iterated Tuned</td></tr>
+                <tr><th>Logistic Regression</th><td>0.9610</td><td>0.3611</td><td>0.1912</td><td>0.2500</td><td>0.9100</td><td>Standard Baseline</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
 
-      <section class="section results" id="results" aria-labelledby="results-title">
-        <p class="section-kicker">Performance</p>
-        <h2 id="results-title">Random Forest produced the strongest balance of precision and recall.</h2>
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th>Model</th>
-                <th>Accuracy</th>
-                <th>Precision</th>
-                <th>Recall</th>
-                <th>F1-score</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <th>Logistic Regression</th>
-                <td>96.10%</td>
-                <td>36.11%</td>
-                <td>19.12%</td>
-                <td>0.2500</td>
-              </tr>
-              <tr class="winner">
-                <th>Random Forest</th>
-                <td>99.25%</td>
-                <td>100.00%</td>
-                <td>77.94%</td>
-                <td>0.8760</td>
-              </tr>
-              <tr>
-                <th>SVM</th>
-                <td>96.60%</td>
-                <td>50.00%</td>
-                <td>1.47%</td>
-                <td>0.0286</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-      </section>
+        <section class="view" id="reports">
+          <div class="section-head">
+            <h2>Generated Pipeline Artifacts</h2>
+            <p>Repository report files available with this project.</p>
+          </div>
+          <div class="report-grid">
+            <a class="panel report" href="Reports/EDA_Report.txt"><strong>EDA General Log</strong><span>Dataset balance and structure notes</span></a>
+            <a class="panel report" href="Results/hyperparameter_tuning_results.txt"><strong>Grid Hyperparameter Audit</strong><span>Tuning log placeholder</span></a>
+            <a class="panel report" href="Reports/business_insights.txt"><strong>Operational System Insight</strong><span>Strategic recommendations</span></a>
+            <a class="panel report" href="Reports/conclusions.txt"><strong>Project Conclusions</strong><span>Final analysis notes</span></a>
+          </div>
+        </section>
 
-      <section class="section workflow" id="workflow" aria-labelledby="workflow-title">
-        <p class="section-kicker">Workflow</p>
-        <h2 id="workflow-title">From exploratory analysis to tuned classifiers.</h2>
-        <div class="steps">
-          <article>
-            <span>01</span>
-            <h3>Exploratory analysis</h3>
-            <p>Inspected feature distributions, class balance, correlations, missing values, and outliers.</p>
-          </article>
-          <article>
-            <span>02</span>
-            <h3>Feature engineering</h3>
-            <p>Applied encoding, scaling, feature selection, and dimensionality reduction where appropriate.</p>
-          </article>
-          <article>
-            <span>03</span>
-            <h3>Model evaluation</h3>
-            <p>Compared baseline models and tuned classifiers with accuracy, precision, recall, F1, ROC, and confusion matrices.</p>
-          </article>
-        </div>
-      </section>
+        <section class="view" id="predict">
+          <div class="section-head">
+            <h2>Interactive Simulation Sandbox</h2>
+            <p>Enter traffic flow values and analyze whether the packet vector is risky.</p>
+          </div>
+          <form class="panel predict-panel" id="predict-form">
+            <div class="field-grid">
+              <label>Destination Port<input name="port" type="number" value="80" min="0" step="1" required></label>
+              <label>Flow Duration (ms)<input name="duration" type="number" value="1000000" min="0" step="1" required></label>
+              <label>Total Fwd Packets<input name="fwd" type="number" value="10" min="0" step="1" required></label>
+              <label>Total Backward Packets<input name="back" type="number" value="8" min="0" step="1" required></label>
+              <label>Flow Volume Bytes/s<input name="volume" type="number" value="1000" min="0" step="1" required></label>
+              <label>SYN Flag Indicators<input name="syn" type="number" value="1" min="0" step="1" required></label>
+            </div>
+            <div class="actions">
+              <button class="primary-action" type="submit">Analyze Traffic Vector</button>
+              <button class="ghost-action" type="button" id="attack-sample">Load Risk Sample</button>
+              <button class="ghost-action" type="button" id="normal-sample">Load Normal Sample</button>
+            </div>
+          </form>
+          <div class="result-panel empty" id="prediction-result">
+            <strong>No traffic vector analyzed yet.</strong>
+            <span>Submit the form to calculate the pipeline confidence score.</span>
+          </div>
+        </section>
+      </main>
+    </div>
 
-      <section class="section visuals" id="visuals" aria-labelledby="visuals-title">
-        <p class="section-kicker">Visual Evidence</p>
-        <h2 id="visuals-title">Evaluation and EDA artifacts generated during the study.</h2>
-        <div class="visual-grid">
-          <figure>
-            <img src="Visualizations/confusion_matrices.png" alt="Confusion matrices for trained classifiers">
-            <figcaption>Confusion matrices</figcaption>
-          </figure>
-          <figure>
-            <img src="Visualizations/roc_curves.png" alt="ROC curves comparing trained models">
-            <figcaption>ROC curves</figcaption>
-          </figure>
-          <figure>
-            <img src="Visualizations/eda_correlation_heatmap.png" alt="Correlation heatmap of network traffic features">
-            <figcaption>Correlation heatmap</figcaption>
-          </figure>
-          <figure>
-            <img src="baseline_model_results.png" alt="Baseline model comparison results">
-            <figcaption>Baseline model comparison</figcaption>
-          </figure>
-        </div>
-      </section>
-    </main>
-
-    <footer>
-      <p>Hamza Khan · BS Computer Science · University of Engineering &amp; Technology, Peshawar</p>
-    </footer>
+    <script src="site.js"></script>
   </body>
 </html>
